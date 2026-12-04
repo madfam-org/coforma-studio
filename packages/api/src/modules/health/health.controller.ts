@@ -1,4 +1,5 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, HttpStatus, Res } from '@nestjs/common';
+import type { Response } from 'express';
 
 import { LoggerService } from '../../lib/logger/logger.service';
 import { PrismaService } from '../../lib/prisma/prisma.service';
@@ -7,35 +8,33 @@ import { PrismaService } from '../../lib/prisma/prisma.service';
 export class HealthController {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly logger: LoggerService,
+    private readonly logger: LoggerService
   ) {}
 
   @Get()
-  async check() {
-    const timestamp = new Date().toISOString();
-
-    // Check database connection
-    let databaseStatus = 'ok';
+  async check(@Res({ passthrough: true }) response: Response) {
+    const health = this.live();
     try {
       await this.prisma.$queryRaw`SELECT 1`;
-    } catch (error) {
-      databaseStatus = 'error';
+      return { ...health, services: { database: 'ok' } };
+    } catch {
       this.logger.error(
         'Database health check failed',
-        error instanceof Error ? error.stack : undefined,
+        undefined,
         'HealthController'
       );
+      response.status(HttpStatus.SERVICE_UNAVAILABLE);
+      return { ...health, status: 'error', services: { database: 'error' } };
     }
+  }
 
+  @Get('live')
+  live() {
     return {
-      status: databaseStatus === 'ok' ? 'ok' : 'error',
+      status: 'ok',
       service: 'coforma-studio',
       version: '0.1.0',
-      timestamp,
-      services: {
-        database: databaseStatus,
-        // Redis and Meilisearch health checks will be added when implemented
-      },
+      timestamp: new Date().toISOString(),
     };
   }
 }
