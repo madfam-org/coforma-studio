@@ -392,29 +392,19 @@ export class CABService {
     this.logger.log(`Deleting CAB: ${id} for tenant: ${tenantId}`, 'CABService');
 
     try {
-      // Set tenant context for RLS
-      await this.prisma.setTenantContext(tenantId);
+      // Prisma's transaction batch pins both statements to the same connection.
+      const [, deleted] = await this.prisma.$transaction([
+        this.prisma.$queryRaw`SELECT set_config('app.tenant_id', ${tenantId}, true)`,
+        this.prisma.cAB.deleteMany({ where: { id, tenantId } }),
+      ]);
 
-      // Check if CAB exists
-      const existing = await this.prisma.cAB.findUnique({
-        where: { id },
-      });
-
-      if (!existing) {
+      if (deleted.count === 0) {
         throw new RecordNotFoundException('CAB', id);
       }
 
-      // Delete CAB (cascades to members, sessions, etc.)
-      await this.prisma.cAB.delete({
-        where: { id },
-      });
-
       this.logger.log(`CAB deleted successfully: ${id}`, 'CABService');
     } catch (error) {
-      if (
-        error instanceof RecordNotFoundException ||
-        error instanceof TenantContextMissingException
-      ) {
+      if (error instanceof RecordNotFoundException) {
         throw error;
       }
 
@@ -425,8 +415,6 @@ export class CABService {
       );
 
       throw new DatabaseException('Failed to delete CAB', { id });
-    } finally {
-      await this.prisma.clearTenantContext();
     }
   }
 }
