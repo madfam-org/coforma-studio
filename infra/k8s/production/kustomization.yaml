@@ -7,6 +7,6 @@ resources:
 - web-service.yaml
 - network-policies.yaml
 images:
-- digest: sha256:f7b08c619bd0aaa770bed42d1d67f171113138bc50027fa79edbe88a66924fd2
+- digest: sha256:8ae9609b8afadae0970680b357d6aa34d62a13ba2daf8006ff349515a1656d32
   name: ghcr.io/madfam-org/coforma-studio/web
   newName: ghcr.io/madfam-org/coforma-studio/web
