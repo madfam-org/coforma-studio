@@ -1,5 +1,6 @@
 import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
+import type { Prisma } from '@prisma/client';
 
 import { LoggerService } from '../logger/logger.service';
 
@@ -21,9 +22,25 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     this.logger.log('Database disconnected', 'PrismaService');
   }
 
+  async withTenantContext<T>(
+    tenantId: string,
+    operation: (transaction: Prisma.TransactionClient) => Promise<T>
+  ): Promise<T> {
+    if (!tenantId) {
+      throw new TypeError('Tenant context is required');
+    }
+
+    return this.$transaction(async (transaction) => {
+      // The bound setting and the operation share one connection. PostgreSQL
+      // restores the previous setting when the transaction commits or rolls back.
+      await transaction.$queryRaw`SELECT set_config('app.tenant_id', ${tenantId}, true)`;
+      return operation(transaction);
+    });
+  }
+
   /**
-   * Set tenant context for Row-Level Security (RLS)
-   * CRITICAL: This must be called before any tenant-scoped queries
+   * Set Row-Level Security context on the current database session.
+   * Use withTenantContext for operations that must stay on one pooled connection.
    */
   async setTenantContext(tenantId: string): Promise<void> {
     // Postgres does not accept bind parameters in SET, so the obvious
