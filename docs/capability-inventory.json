@@ -5,7 +5,7 @@
   "owner": "madfam-org/coforma-studio",
   "coverage": "partial",
   "source_revision": "a573c732f31967c935d6071499f49b063445bd12",
-  "observed_at": "2026-12-09T13:17:33+00:00",
+  "observed_at": "2026-12-09T18:18:07+00:00",
   "capabilities": [
     {
       "id": "councils",
@@ -110,6 +110,60 @@
           "entry": "GET /api/billing/check/member",
           "action": "read",
           "access": "authenticated",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "invite-panelist",
+      "label": "Incorporación de integrantes",
+      "job": "Agregar un integrante a un consejo desde una cuenta administradora autorizada.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/coforma-studio/blob/a573c732f31967c935d6071499f49b063445bd12/packages/web/src/app/api/v1/cabs/%5Bid%5D/members/route.ts",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "POST /api/v1/cabs/{id}/members",
+          "action": "write",
+          "access": "tenant_admin",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "submit-feedback",
+      "label": "Comentarios del panel",
+      "job": "Entregar comentarios a un consejo con una sesión que tenga acceso a ese espacio.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/coforma-studio/blob/a573c732f31967c935d6071499f49b063445bd12/packages/web/src/app/api/v1/cabs/%5Bid%5D/feedback/route.ts",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "POST /api/v1/cabs/{id}/feedback",
+          "action": "write",
+          "access": "workspace_member",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "tenant-dashboard",
+      "label": "Tablero del consejo",
+      "job": "Abrir el tablero de seguimiento del espacio de la organización.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/coforma-studio/blob/a573c732f31967c935d6071499f49b063445bd12/packages/web/src/app/%5Btenant%5D/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/{tenant}",
+          "action": "read",
+          "access": "workspace_member",
           "observed": "source_reviewed"
         }
       ],
