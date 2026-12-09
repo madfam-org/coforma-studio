@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "product": "coforma",
+  "service": "coforma",
+  "owner": "madfam-org/coforma-studio",
+  "coverage": "partial",
+  "source_revision": "a573c732f31967c935d6071499f49b063445bd12",
+  "observed_at": "2026-12-09T13:17:33+00:00",
+  "capabilities": [
+    {
+      "id": "councils",
+      "label": "Consejos de clientes",
+      "job": "Consultar los consejos asesores del espacio de trabajo.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/coforma-studio/blob/a573c732f31967c935d6071499f49b063445bd12/packages/web/src/app/%5Btenant%5D/cabs/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/{tenant}/cabs",
+          "action": "read",
+          "access": "workspace",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "members",
+      "label": "Miembros del consejo",
+      "job": "Consultar la composición de un consejo asesor.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/coforma-studio/blob/a573c732f31967c935d6071499f49b063445bd12/packages/web/src/app/%5Btenant%5D/cabs/%5Bid%5D/members/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/{tenant}/cabs/{id}/members",
+          "action": "read",
+          "access": "workspace",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "sessions",
+      "label": "Sesiones del consejo",
+      "job": "Revisar sesiones programadas para el espacio de trabajo.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/coforma-studio/blob/a573c732f31967c935d6071499f49b063445bd12/packages/web/src/app/%5Btenant%5D/sessions/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/{tenant}/sessions",
+          "action": "read",
+          "access": "workspace",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "feedback",
+      "label": "Opiniones del consejo",
+      "job": "Revisar los comentarios del espacio de trabajo.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/coforma-studio/blob/a573c732f31967c935d6071499f49b063445bd12/packages/web/src/app/%5Btenant%5D/feedback/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/{tenant}/feedback",
+          "action": "read",
+          "access": "workspace",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "demo",
+      "label": "Demostración del producto",
+      "job": "Explorar el flujo de trabajo de un consejo con datos de demostración.",
+      "audience": "public",
+      "lifecycle": "demo",
+      "evidence_url": "https://github.com/madfam-org/coforma-studio/blob/a573c732f31967c935d6071499f49b063445bd12/packages/web/src/app/demo/page.tsx",
+      "surfaces": [
+        {
+          "kind": "browser",
+          "entry": "/demo",
+          "action": "read",
+          "access": "public",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "member-allowance",
+      "label": "Cupo de un consejo",
+      "job": "Consultar si el cupo del plan permite incorporar a otra persona al consejo.",
+      "audience": "workspace_member",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/coforma-studio/blob/a573c732f31967c935d6071499f49b063445bd12/packages/api/src/modules/billing/billing.controller.ts",
+      "surfaces": [
+        {
+          "kind": "api",
+          "entry": "GET /api/billing/check/member",
+          "action": "read",
+          "access": "authenticated",
+          "observed": "source_reviewed"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
