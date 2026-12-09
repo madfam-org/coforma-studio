@@ -36,3 +36,7 @@ Prisma, Postgres with row-level security), `packages/types`, `packages/ui`,
 - `@coforma/web` ESLint (#113) and `pnpm format:check` (#114) are advisory in CI.
 - Identity is Janua; billing is meant to be Dhanam but is not integrated; Stripe mentions are historical.
 - The product routes under `packages/web/src/app` (including Janua sign-in) are not in the shipped build; shipping them is an owner decision (`docs/deploy-readiness.md`, F1).
+
+## Capability inventory
+
+[Capability inventory](docs/capability-inventory.json) lists source-reviewed capabilities and their entry points for browser and agent clients.
