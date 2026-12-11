@@ -202,21 +202,20 @@ export class CABService {
     }
 
     try {
-      // Set tenant context for RLS
-      await this.prisma.setTenantContext(tenantId);
-
-      const cab = await this.prisma.cAB.findUnique({
-        where: { id },
-        include: {
-          _count: {
-            select: {
-              members: true,
-              sessions: true,
-              feedbackItems: true,
+      const cab = await this.prisma.withTenantContext(tenantId, (transaction) =>
+        transaction.cAB.findUnique({
+          where: { id, tenantId },
+          include: {
+            _count: {
+              select: {
+                members: true,
+                sessions: true,
+                feedbackItems: true,
+              },
             },
           },
-        },
-      });
+        })
+      );
 
       if (!cab) {
         throw new RecordNotFoundException('CAB', id);
@@ -238,8 +237,6 @@ export class CABService {
       );
 
       throw new DatabaseException('Failed to find CAB', { id });
-    } finally {
-      await this.prisma.clearTenantContext();
     }
   }
 

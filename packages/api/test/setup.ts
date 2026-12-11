@@ -25,15 +25,15 @@ const TEST_APP_ROLE = 'coforma_rls_test';
 // Placeholder credential for a throwaway local/CI test database only.
 const TEST_APP_PASSWORD = 'coforma_rls_test_pw';
 
-function appRoleUrl(adminUrl: string): string {
+export function appRoleUrl(adminUrl: string, connectionLimit = 1): string {
   const url = new URL(adminUrl);
   url.username = TEST_APP_ROLE;
   url.password = TEST_APP_PASSWORD;
   // RLS context is set with set_config(..., false), which is SESSION scoped.
   // With a multi-connection pool the next query can land on a different backend
-  // that never saw the setting, making isolation tests nondeterministic. One
-  // connection keeps the session — and therefore the tenant context — stable.
-  url.searchParams.set('connection_limit', '1');
+  // that never saw the setting. Legacy context tests default to one connection;
+  // tests of transaction-scoped context can explicitly use a larger pool.
+  url.searchParams.set('connection_limit', String(connectionLimit));
   return url.toString();
 }
 
