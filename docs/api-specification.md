@@ -240,20 +240,25 @@ Events handled:
 
 #### Health Check
 
-**Endpoint**: `GET /api/health`
+**Readiness**: `GET /api/health` returns HTTP 200 when the database responds
+and HTTP 503 with `status` and `services.database` set to `"error"` when it
+does not respond.
 
-**Response**:
+**Ready response**:
 ```json
 {
   "status": "ok",
+  "service": "coforma-studio",
+  "version": "0.1.0",
   "timestamp": "2025-11-14T10:30:00Z",
   "services": {
-    "database": "ok",
-    "redis": "ok",
-    "meilisearch": "ok"
+    "database": "ok"
   }
 }
 ```
+
+**Liveness**: `GET /api/health/live` returns HTTP 200 with the service status
+and timestamp without checking the database.
 
 #### Invite Acceptance
 

@@ -12,7 +12,7 @@ describe('Health Endpoint', () => {
     expect(response.status).toBe(200);
 
     const data = await response.json();
-    expect(data.status).toBe('healthy');
+    expect(data.status).toBe('ok');
   });
 
   it('should include service information', async () => {
